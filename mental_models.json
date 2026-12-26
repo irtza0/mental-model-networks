@@ -1,0 +1,23 @@
+{
+  "description": "Nine hand-designed, fictional diagrams about how an AI assistant answers questions. These are not human-subject data; families are synthetic reference labels, not measured beliefs.",
+  "aliases": {
+    "user question": "Question", "prompt": "Question", "question": "Question",
+    "search web": "Search", "web lookup": "Search", "retrieval": "Search",
+    "source pages": "Sources", "documents": "Sources", "websites": "Sources",
+    "training examples": "Training data", "training data": "Training data", "learned material": "Training data",
+    "language model": "Model", "ai model": "Model", "model": "Model",
+    "generated text": "Answer", "response": "Answer", "answer": "Answer",
+    "verification": "Check", "fact check": "Check", "checking": "Check"
+  },
+  "diagrams": [
+    {"id":"R1","family":"Retrieval","edges":[["question","search web"],["search web","source pages"],["source pages","answer"]]},
+    {"id":"R2","family":"Retrieval","edges":[["prompt","web lookup"],["web lookup","documents"],["documents","response"],["response","fact check"]]},
+    {"id":"R3","family":"Retrieval","edges":[["user question","retrieval"],["retrieval","websites"],["websites","generated text"],["websites","checking"]]},
+    {"id":"L1","family":"Learned model","edges":[["training data","model"],["question","model"],["model","answer"]]},
+    {"id":"L2","family":"Learned model","edges":[["training examples","language model"],["prompt","language model"],["language model","response"],["response","verification"]]},
+    {"id":"L3","family":"Learned model","edges":[["learned material","ai model"],["user question","ai model"],["ai model","generated text"],["ai model","checking"]]},
+    {"id":"H1","family":"Hybrid","edges":[["question","model"],["training data","model"],["question","search web"],["search web","source pages"],["source pages","model"],["model","answer"]]},
+    {"id":"H2","family":"Hybrid","edges":[["prompt","language model"],["training examples","language model"],["prompt","web lookup"],["web lookup","documents"],["documents","language model"],["language model","response"],["response","verification"]]},
+    {"id":"H3","family":"Hybrid","edges":[["user question","ai model"],["learned material","ai model"],["user question","retrieval"],["retrieval","websites"],["websites","ai model"],["ai model","generated text"],["generated text","checking"]]}
+  ]
+}
